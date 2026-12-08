@@ -15,13 +15,13 @@
 
 ## Download (Windows PC)
 
-Get the latest official release from **[GitHub Releases (`v1.3.1`)](https://github.com/HammadY2346/ZeroARB-Toolkit/releases/latest)**:
+Get the latest official release from **[GitHub Releases (`v1.3.2`)](https://github.com/HammadY2346/ZeroARB-Toolkit/releases/latest)**:
 
 | File | Description |
 |---|---|
-| **`ZeroARB-EDL-OTA-Studio.exe`** | Standalone Windows x64 PC application (no Python, Java, or installer needed). Double-click to open the built-in **Dark Web UI** at `http://127.0.0.1:8789`, or run from PowerShell/CMD for CLI automation. |
-| **`ZeroARB_PostFlash_Diagnostics_and_Fix.bat`** | 1-click Windows ADB / OrangeFox / Fastboot diagnostics & repair helper (verifies OS, root, untouched bootloader SHA-256 hashes, display/GPU, radio/Wi-Fi/BT/audio/camera, and dumps crash logs). |
-| **`ZeroARB-Toolkit-Public-User-Guide-v1.3.1.pdf`** | Printable offline PDF edition of the complete public user guide, partition safety matrix, verified bootloader hashes, and troubleshooting handbook. |
+| **`ZeroARB-EDL-OTA-Studio.exe`** | Standalone Windows x64 PC application (no Python, Java, or installer needed). Double-click to open the built-in **Dark Web UI** at `http://127.0.0.1:8789`, or run from PowerShell/CMD for CLI automation. **New in `v1.3.2`:** Automatic first-connect per-device baseline (`baselines/<serial>.json`) & automatic OTA vs. baseline ARB comparator (works on **Global, EEA, CN**, rooted/OrangeFox & locked bootloaders!). |
+| **`ZeroARB_PostFlash_Diagnostics_and_Fix.bat`** | 1-click Windows ADB / OrangeFox / Fastboot diagnostics & repair helper. **New in `v1.3.2`:** Auto-saves `zeroarb_baseline_<serial>.txt` on first run for any region (Global/EEA/CN), includes Option **`[8]` Baseline Manager**, plus optional NX789J CN reference lookup. |
+| **`ZeroARB-Toolkit-Public-User-Guide-v1.3.2.pdf`** | Printable offline PDF edition of the complete public user guide, partition safety matrix, verified bootloader hashes, and troubleshooting handbook. |
 | **`SHA256SUMS.txt`** | Official SHA-256 checksums to verify your download before running. |
 
 > **Verify your download (PowerShell):**
@@ -40,7 +40,7 @@ Normal system OTA updates flash **every** partition inside `payload.bin`, includ
 
 | Tab | What It Does |
 |---|---|
-| **1. Phone OTA & 1-Click Flash** | **Auto-OTA Shield** (Soft-Block background downloads while keeping manual *Check for Updates* working, or Hard-Freeze `com.zte.zdm`) · Live OTA URL capture over ADB with auto-translated English patch notes · **1.5 MB HTTP-Range ARB peek** before downloading · **1-Click Direct Safe `fastbootd` Flasher** (streams base partitions straight from your rooted phone — no 15 GB `super.img` repack needed!) with plain-English 2×2 toggle cards (*Keep OrangeFox Recovery*, *Keep Root*, *Update Radio/Wi-Fi/BT/Audio*, *Auto-Reboot*). |
+| **1. Phone OTA & 1-Click Flash** | **Universal Auto-Baseline Guard (`v1.3.2`)** (auto-saves per-device bootloader baseline on first connect for **Global, EEA, CN**, and auto-compares every later connect + every peeked/downloaded OTA for hash changes & `+4 KB` ARB size bumps!) · **Auto-OTA Shield** (Soft-Block background downloads while keeping manual *Check for Updates* working, or Hard-Freeze `com.zte.zdm`) · Live OTA URL capture over ADB with auto-translated English patch notes · **1.5 MB HTTP-Range ARB peek** · **1-Click Direct Safe `fastbootd` Flasher** (no 15 GB `super.img` repack needed!) with plain-English 2×2 toggle cards. |
 | **2. OTA → EDL Builder** | Multi-core `CrAU v2` `payload.bin` extractor & incremental patcher with streaming dm-verity Merkle hashtree reconstruction and exact SHA-256 verification · Stock-compliant `LP v10.2` `super.img` repacker (`attr=0x1`, `slots=3`, `lblk=4096`, no stray `cow` group — prevents `system_b_b` bootloops) · Builds ready-to-flash **EDL 9008 + `fastbootd`** folders using presets (**Zero-ARB Safe**, **Zero-ARB OS-Only**, **Full EDL Make** with red ARB confirmation, or **Manual Checkboxes**). |
 | **3. EDL ROM Separator** | Works on both **official factory EDL ROMs** (`xbl_s.melf`, `tz.mbn`, `NON-HLOS.bin`) and **personal full EDL backups** (QFIL / ZTE Toolbox) · Auto-detects active A/B slot via ADB/Fastboot (or manual `keep` / `a` / `b` / `both`) · Instant **0-GB NTFS hardlinks** (plus `copy` / `move`) · Auto-includes Firehose programmer and optional dummy `patch*.xml` for QFIL. |
 
@@ -82,9 +82,20 @@ Normal system OTA updates flash **every** partition inside `payload.bin`, includ
 - **[Complete Public User Guide](./docs/USER-GUIDE.md)** — Full step-by-step walkthrough of every tab, prerequisite, toggle card, incremental vs. full OTA flow, EDL separation, and post-flash verification.
 - **[CLI Reference](./docs/CLI-REFERENCE.md)** — Every subcommand and flag for `ZeroARB-EDL-OTA-Studio.exe` (`edl-scan`, `edl-build`, `ota-inspect`, `ota-build`, `adb-slot`, `adb-capture`, `adb-check-ota`, `auto-ota`, `flash-safe`, `flash-ota-direct`).
 - **[Partition Safety & Bootloader Strategy](./docs/PARTITION-SAFETY.md)** — Detailed 8-category classifier breakdown, `cpucp`/`imagefv` warning, `11.0.14MR` +4 KB ARB finding, unlocked vs. locked bootloader rules, and A15 vs. pre-ARB A16 upgrade paths.
-- **[Verified Bootloader SHA-256 Hashes](./docs/BOOTLOADER-HASHES.md)** — Complete NX789J reference hashes for Android 15 (`10.5.13`), pre-ARB Android 16 (`11.0.9MR`–`11.0.13MR`), and the ARB-patched `11.0.14MR` danger warning.
+- **[Verified Bootloader SHA-256 Hashes](./docs/BOOTLOADER-HASHES.md)** — Complete NX789J **CN (`GEN_CN`)** reference hashes (`10.5.13`, `11.0.9MR`–`11.0.13MR`, `11.0.14MR` ARB warning) + how **universal auto-baseline** works on **Global / EEA / locked bootloaders**.
 - **[Troubleshooting & Manual Commands](./docs/TROUBLESHOOTING.md)** — Manual OrangeFox `fastbootd` commands, ADB & recovery emergency commands, `ZeroARB_PostFlash_Diagnostics_and_Fix.bat` guide, and the Error → Root Cause → Exact Fix table.
-- **[Release Notes (`v1.3.1`)](./release-notes/v1.3.1.md)** — Changelog, SHA-256 checksums, and upgrade checklist.
+- **[Release Notes (`v1.3.2`)](./release-notes/v1.3.2.md)** · *([`v1.3.1`](./release-notes/v1.3.1.md))* — Changelog, SHA-256 checksums, and upgrade checklist.
+
+---
+
+## Universal Auto-Baseline: Unlocked vs. Locked Bootloader
+
+| Device State | What Auto-Saves on First Connect (`baselines/<serial>.json`) | OTA Compare (Peek / Download) |
+|---|---|---|
+| **Unlocked + Root (or OrangeFox Recovery)** | Exact **64-char raw SHA-256** & sizes of `xbl`, `xbl_config`, `tz`, `abl`, `hyp`, `keymaster`, `uefi`, `aop`, `devcfg`, `cpucp`, `imagefv` + all bootloader/AVB properties | Full manifest check (`+4 KB` ARB size-bump & hash-change detection) **+ live size-matched prefix SHA-256 match** |
+| **Locked / Unrooted Bootloader** | **Non-root baseline:** `ro.bootloader`, `ro.boot.vbmeta.digest`, `ro.boot.verifiedbootstate`, `ro.boot.flash.locked`, OS build, security patch & baseband *(Android/SELinux blocks normal ADB from reading raw `/dev/block/by-name/*` without root, recovery, or EDL 9008)* | **Full OTA `payload.bin` check still works** (detects bootloader updates & `+4 KB` ARB size bumps on Global / EEA / CN!) |
+
+*If you later unlock and root the same phone, Studio and the `.bat` script **automatically upgrade** your saved non-root baseline to full raw SHA-256 hashes!*
 
 ---
 

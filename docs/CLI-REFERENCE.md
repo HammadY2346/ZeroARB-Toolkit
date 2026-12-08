@@ -1,4 +1,4 @@
-# CLI Reference — `ZeroARB-EDL-OTA-Studio.exe` (`v1.3.1`)
+# CLI Reference — `ZeroARB-EDL-OTA-Studio.exe` (`v1.3.2`)
 
 **Creator:** **Hammad Yasin** ([github.com/HammadY2346/ZeroARB-Toolkit](https://github.com/HammadY2346/ZeroARB-Toolkit))
 
@@ -14,6 +14,9 @@ Every feature in the Dark Web UI is also available from Windows PowerShell or Co
 
 # Print version
 .\ZeroARB-EDL-OTA-Studio.exe version
+
+# Universal per-device auto-baseline & OTA ARB compare (Global/EEA/CN + locked BL props)
+.\ZeroARB-EDL-OTA-Studio.exe baseline [-save] [-list] [-compare-ota <file|url>] [-serial <id>]
 
 # Connected phone helpers (ADB / Fastboot)
 .\ZeroARB-EDL-OTA-Studio.exe adb-slot
@@ -51,6 +54,25 @@ Every feature in the Dark Web UI is also available from Windows PowerShell or Co
 
 ### 2. `version`
 Prints the binary version (`ZeroARB EDL & OTA Studio v1.3.1`). Also accepts `-v` or `--version`.
+
+---
+
+### 2b. `baseline` *(New in `v1.3.2` — Works on Global / EEA / CN & Locked BL)*
+Auto-captures on first connect (raw SHA-256 of 11 bootloader/TEE partitions when rooted or in OrangeFox recovery; non-root `ro.bootloader` + `ro.boot.vbmeta.digest` baseline when locked/unrooted), saves per serial to `baselines/<serial>.json`, compares live state against saved baseline, or compares any local/remote OTA directly against your saved baseline!
+```powershell
+# Auto-capture (first time) or compare live phone against saved baseline
+.\ZeroARB-EDL-OTA-Studio.exe baseline
+
+# Force overwrite saved baseline with current live device firmware
+.\ZeroARB-EDL-OTA-Studio.exe baseline -save
+
+# List all saved per-device baselines
+.\ZeroARB-EDL-OTA-Studio.exe baseline -list
+
+# Compare a local or remote OTA against your saved (or live) baseline
+.\ZeroARB-EDL-OTA-Studio.exe baseline -compare-ota .\update.up
+.\ZeroARB-EDL-OTA-Studio.exe baseline -compare-ota "https://example.com/update.up" -serial YOUR_SERIAL
+```
 
 ---
 

@@ -1,6 +1,6 @@
 # ZeroARB Toolkit — Complete Public User Guide (Windows PC)
 
-**Tool:** `ZeroARB-EDL-OTA-Studio.exe` (`v1.3.1`) + `ZeroARB_PostFlash_Diagnostics_and_Fix.bat`  
+**Tool:** `ZeroARB-EDL-OTA-Studio.exe` (`v1.3.2`) + `ZeroARB_PostFlash_Diagnostics_and_Fix.bat`  
 **Creator:** **Hammad Yasin** ([github.com/HammadY2346/ZeroARB-Toolkit](https://github.com/HammadY2346/ZeroARB-Toolkit))  
 **Platform:** Windows 10 / Windows 11 (64-bit)
 
@@ -73,6 +73,14 @@ Before flashing any OTA or EDL package, prepare the following:
 ## 3. Tab 1 — Phone OTA & 1-Click Flash
 
 This is the **recommended workflow** for everyday Zero-ARB system updates.
+
+### 3.0 Universal Auto-Baseline Guard *(New in `v1.3.2` — Automatic on First Connect!)*
+The **GUARD** card at the top of Tab 1 works automatically on **Global, EEA, CN, and any Qualcomm Android device**:
+- **Unlocked + Root / OrangeFox Recovery:** Saves exact **64-character raw SHA-256 hashes & sizes** of `xbl`, `xbl_config`, `tz`, `abl`, `hyp`, `keymaster`, `uefi`, `aop`, `devcfg`, `cpucp`, and `imagefv` to `baselines\<serial>.json` the very first time your phone connects.
+- **Locked / Unrooted Bootloader:** Because Android/SELinux blocks normal ADB from reading raw `/dev/block/by-name/*` partitions without root, recovery, or EDL 9008 readback, Studio automatically saves a **non-root bootloader & AVB fingerprint baseline** (`ro.bootloader`, `ro.boot.vbmeta.digest`, `ro.boot.verifiedbootstate`, `ro.boot.flash.locked`, OS build, security patch, baseband). If you later unlock & root the same phone, Studio **auto-upgrades** that file with exact raw SHA-256 hashes.
+- **Automatic Post-Flash & OTA Compare:**
+  - Every time you reconnect or click **Re-Check Now**, Studio compares live state against your saved baseline (`ZERO-ARB VERIFIED` when OS updated while all bootloader hashes stayed 100% identical, or red `BOOTLOADER CHANGED!` alert if any changed).
+  - Whenever you click **Peek ARB Partitions**, **Download to PC**, **Compare Local OTA…**, or **Inspect OTA**, Studio automatically compares the OTA `payload.bin` against your saved baseline — flagging modified bootloader partitions and **automatically catching `+4,096 B` (or any positive) ARB header size bumps** without needing hardcoded per-region tables!
 
 ### 3.1 Enable Auto-OTA Shield (Do This First!)
 RedMagicOS can silently download and install an official OTA in the background while charging, which flashes ARB-bumped bootloaders (`11.0.14MR+` / Android 17).
@@ -174,6 +182,7 @@ After every update, double-click **`ZeroARB_PostFlash_Diagnostics_and_Fix.bat`**
 | **`[5]` Quick Fix: Dump Crash Logs** | Pulls tombstones, `dmesg`, `pstore`, and `logcat` directly into a timestamped folder on your PC for troubleshooting. |
 | **`[6]` Reboot Menu** | Safely reboots between System, Recovery, Bootloader, and `fastbootd` *(avoids `su -c reboot`, which triggers Qualcomm offline charging loops while plugged into USB)*. |
 | **`[7]` Fix Reference Guide** | Built-in offline cheat sheet mapping every symptom to its exact root cause and fix. |
+| **`[8]` Baseline Manager** *(New in `v1.3.2`)* | View, force re-save, or delete your phone's auto-captured baseline (`zeroarb_baseline_<serial>.txt`). Works on **Global, EEA, CN**, rooted & locked/unrooted devices. |
 
 ---
 

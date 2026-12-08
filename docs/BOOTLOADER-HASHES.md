@@ -1,9 +1,11 @@
-# Verified Bootloader / TEE SHA-256 Reference Hashes (`NX789J`)
+# Verified Bootloader / TEE SHA-256 Reference Hashes (`NX789J` — **CN `GEN_CN` Only**)
 
-**Device:** RedMagic 10S Pro (`NX789J` / SM8750-AC)  
+**Device:** RedMagic 10S Pro (`NX789J` / SM8750-AC — China `GEN_CN_NX789S` firmware)  
 **Creator:** **Hammad Yasin** ([github.com/HammadY2346/ZeroARB-Toolkit](https://github.com/HammadY2346/ZeroARB-Toolkit))
 
-> **Tip:** **`ZeroARB_PostFlash_Diagnostics_and_Fix.bat` → Option `[1]`** automatically checks all of these hashes for your active slot (`_a` or `_b`) in one click!
+> **Global / EEA (`UNCOMMON` / `EEA`) or other devices:** The static reference tables below are for **CN (`GEN_CN`) firmware only**. As of **`v1.3.2`**, both **`ZeroARB-EDL-OTA-Studio.exe`** and **`ZeroARB_PostFlash_Diagnostics_and_Fix.bat`** **automatically capture your own phone's personal baseline on first USB connect** (`baselines/<serial>.json` / `zeroarb_baseline_<serial>.txt`), so **Global, EEA, CN, and any Qualcomm device** get verified `[PASS]` / `ZERO-ARB VERIFIED` comparisons without needing hardcoded regional hashes!
+>
+> **Locked / Unrooted Bootloaders:** Android/SELinux prevents non-root `adb shell` from reading raw `/dev/block/by-name/*` partitions. On locked devices, the tool automatically saves a **non-root bootloader & AVB fingerprint baseline** (`ro.bootloader`, `ro.boot.vbmeta.digest`, `ro.boot.flash.locked`, OS build, security patch, baseband) and still inspects any downloaded/remote OTA `payload.bin` for bootloader changes and `+4 KB` ARB size bumps. Exact raw SHA-256 requires root, custom recovery (OrangeFox), or EDL 9008 readback.
 
 ---
 
