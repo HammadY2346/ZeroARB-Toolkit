@@ -1,0 +1,28 @@
+Copyright (c) 2026 Hammad Yasin (https://github.com/HammadY2346)
+All rights reserved.
+
+ZeroARB Toolkit (ZeroARB EDL & OTA Studio for Windows PC) is released as a
+free-to-use compiled binary distribution together with its public documentation
+and helper scripts.
+
+Permissions:
+- Personal, non-commercial use of the official compiled binaries and guides
+  downloaded from https://github.com/HammadY2346/ZeroARB-Toolkit is granted
+  free of charge.
+- You may link to this repository and share unmodified documentation excerpts
+  with clear attribution to Hammad Yasin.
+
+Restrictions:
+- Do not redistribute modified binaries, rebrand the tool, remove creator
+  attribution ("Hammad Yasin"), or sell this software.
+- Source code is proprietary and closed-source; reverse engineering,
+  decompilation, or unauthorized redistribution is prohibited unless permitted
+  by applicable law.
+
+Disclaimer of Warranty & Liability:
+THIS SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED. FLASHING DEVICE FIRMWARE, OTAs, AND EDL PACKAGES
+CARRIES INHERENT RISK OF DATA LOSS, BOOTLOOPS, OR PERMANENT DEVICE DAMAGE
+(INCLUDING HARDWARE ANTI-ROLLBACK EFUSES). ALWAYS BACK UP YOUR DATA AND
+CRITICAL PARTITIONS BEFORE FLASHING. IN NO EVENT SHALL HAMMAD YASIN BE LIABLE
+FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THIS TOOL.

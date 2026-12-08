@@ -1,0 +1,16 @@
+# Keep repository docs-only; compiled binaries & firmware belong in GitHub Releases
+*.exe
+*.apk
+*.img
+*.bin
+*.up
+*.zip
+*.7z
+*.rar
+*.elf
+*.mbn
+*.melf
+*.pdf
+*.log
+.DS_Store
+Thumbs.db
